@@ -1,0 +1,1201 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FIXIT GHANA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:    #0D0D0D;
+    --offwhite: #F7F5F0;
+    --gold:     #E8A020;
+    --green:    #1A6B3C;
+    --muted:    #6B6B6B;
+    --card-bg:  #FFFFFF;
+    --border:   #E4E2DC;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--offwhite);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    background: var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--offwhite);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: #BFBFBF;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--offwhite); }
+  .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+  .btn-outline {
+    border: 1.5px solid #444;
+    color: var(--offwhite);
+    background: transparent;
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 0.45rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-gold:hover { opacity: 0.88; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--black) 0%, #1a1a1a 50%, var(--black) 100%);
+    padding: 100px 5% 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,160,32,0.25) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,107,60,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 10s ease-in-out infinite reverse;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(232,160,32,0.15);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    margin-bottom: 1.4rem;
+    border: 1px solid rgba(232,160,32,0.3);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    color: var(--offwhite);
+    line-height: 1.1;
+    max-width: 640px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero p {
+    color: #9B9B9B;
+    font-size: 1.05rem;
+    max-width: 480px;
+    line-height: 1.65;
+    margin-bottom: 2.4rem;
+  }
+
+  /* Search bar */
+  .search-bar {
+    display: flex;
+    gap: 0;
+    max-width: 620px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+  }
+  .search-bar select,
+  .search-bar input {
+    border: none;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    padding: 0 1rem;
+    height: 52px;
+    background: transparent;
+    color: var(--black);
+  }
+  .search-bar select {
+    border-right: 1.5px solid var(--border);
+    min-width: 160px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .search-bar input { flex: 1; }
+  .search-bar input::placeholder { color: #ABABAB; }
+  .search-btn {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 0 1.4rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { opacity: 0.88; }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.8rem;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--offwhite);
+  }
+  .stat-label { font-size: 0.78rem; color: #777; font-weight: 500; }
+
+  /* ── CATEGORIES ── */
+  .section { padding: 64px 5%; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--black);
+    margin-bottom: 2rem;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+  .cat-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    text-align: center;
+  }
+  .cat-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(232,160,32,0.12);
+    transform: translateY(-2px);
+  }
+  .cat-icon {
+    width: 44px; height: 44px;
+    background: #FFF7E8;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .cat-name { font-size: 0.82rem; font-weight: 600; color: var(--black); }
+  .cat-count { font-size: 0.73rem; color: var(--muted); }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    padding: 64px 5%;
+    background: var(--black);
+  }
+  .how-section .section-label { color: var(--gold); }
+  .how-section .section-title { color: var(--offwhite); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .step-card {
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    border-radius: 12px;
+    padding: 1.6rem;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: rgba(232,160,32,0.18);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+  .step-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--offwhite);
+    margin-bottom: 0.5rem;
+  }
+  .step-desc { font-size: 0.84rem; color: #888; line-height: 1.6; }
+
+  /* ── TECHNICIAN CARDS ── */
+  .technicians-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .tech-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .tech-card:hover {
+    box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+    transform: translateY(-3px);
+  }
+  .tech-card-top {
+    padding: 1.4rem 1.4rem 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .tech-avatar {
+    width: 54px; height: 54px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1A6B3C, #2FA05A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .tech-avatar.alt1 { background: linear-gradient(135deg, #B8470A, #E8782A); }
+  .tech-avatar.alt2 { background: linear-gradient(135deg, #1A3A6B, #2A6AE8); }
+  .tech-avatar.alt3 { background: linear-gradient(135deg, #6B1A5A, #C83A9A); }
+  .verified-badge {
+    position: absolute;
+    bottom: -4px; right: -4px;
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+    border: 2px solid #fff;
+  }
+  .tech-info { flex: 1; }
+  .tech-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .tech-role { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+  .tech-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .stars { color: var(--gold); letter-spacing: -1px; }
+  .rating-count { color: var(--muted); font-weight: 400; }
+
+  .tech-tags {
+    padding: 0 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .tag {
+    background: #F2F0EB;
+    color: #444;
+    font-size: 0.73rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+  }
+  .tech-meta {
+    padding: 0 1.4rem;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .tech-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .tech-actions {
+    padding: 1rem 1.4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.6rem;
+  }
+  .btn-call {
+    flex: 1;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: opacity 0.2s;
+  }
+  .btn-call:hover { opacity: 0.88; }
+  .btn-msg {
+    flex: 1;
+    background: transparent;
+    color: var(--black);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: border-color 0.2s;
+  }
+  .btn-msg:hover { border-color: var(--gold); }
+  .btn-view {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.83rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .btn-view:hover { border-color: #999; }
+
+  /* ── MESSAGING PREVIEW ── */
+  .messaging-section {
+    padding: 64px 5%;
+    background: #F0EEE8;
+  }
+  .msg-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 960px;
+  }
+  .msg-copy { }
+  .msg-copy p { color: #555; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .feature-list li {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.875rem; font-weight: 500; color: #333;
+  }
+  .feature-list li::before {
+    content: '✓';
+    width: 20px; height: 20px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .chat-mock {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+  .chat-header {
+    background: var(--black);
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .chat-avatar {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1A6B3C, #2FA05A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .chat-name { color: var(--offwhite); font-weight: 600; font-size: 0.9rem; }
+  .chat-status { color: #5CCC80; font-size: 0.73rem; display: flex; align-items: center; gap: 4px; }
+  .chat-status::before { content: '●'; font-size: 0.5rem; }
+
+  .chat-body { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; min-height: 220px; }
+  .msg { max-width: 78%; }
+  .msg.incoming { align-self: flex-start; }
+  .msg.outgoing { align-self: flex-end; }
+  .msg-bubble {
+    padding: 0.65rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+  .incoming .msg-bubble { background: #F2F0EB; color: #333; border-bottom-left-radius: 3px; }
+  .outgoing .msg-bubble { background: var(--green); color: #fff; border-bottom-right-radius: 3px; }
+  .msg-time { font-size: 0.68rem; color: var(--muted); margin-top: 3px; padding: 0 2px; }
+  .outgoing .msg-time { text-align: right; }
+
+  .chat-input-row {
+    border-top: 1px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .chat-input {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 0.55rem 1rem;
+    font-size: 0.83rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    background: #FAFAFA;
+  }
+  .chat-send {
+    width: 36px; height: 36px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── SCHEDULING PREVIEW ── */
+  .schedule-section { padding: 64px 5%; }
+  .schedule-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 1.6rem;
+    max-width: 380px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .schedule-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 1rem;
+  }
+  .cal-day-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px 0;
+    text-transform: uppercase;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: #444;
+    transition: background 0.15s;
+  }
+  .cal-day:hover { background: #F2F0EB; }
+  .cal-day.today {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+  }
+  .cal-day.selected {
+    background: var(--green);
+    color: #fff;
+    font-weight: 600;
+  }
+  .cal-day.muted { color: #CCC; cursor: default; }
+  .time-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .time-slot {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    color: #444;
+  }
+  .time-slot:hover { border-color: var(--gold); }
+  .time-slot.active { background: var(--black); color: #fff; border-color: var(--black); }
+  .btn-book {
+    width: 100%;
+    background: var(--black);
+    color: var(--offwhite);
+    border: none;
+    border-radius: 10px;
+    padding: 0.8rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-book:hover { background: #222; }
+
+  /* ── TRUST BANNER ── */
+  .trust-section {
+    padding: 48px 5%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .trust-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+  .trust-text p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .trust-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .btn-white {
+    background: #fff;
+    color: var(--green);
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-transparent {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .btn-transparent:hover { border-color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 48px 5% 24px;
+    color: #888;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-brand .logo { font-size: 1.2rem; display: block; margin-bottom: 0.8rem; }
+  .footer-brand p { font-size: 0.83rem; line-height: 1.6; max-width: 220px; }
+  .footer-col h4 {
+    color: var(--offwhite);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { color: #777; text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--offwhite); }
+  .footer-bottom {
+    border-top: 1px solid #1E1E1E;
+    padding-top: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+
+  /* ── MODAL (Profile) ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card-bg);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal-header {
+    padding: 1.4rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-close {
+    background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #888;
+    line-height: 1;
+  }
+  .modal-body { padding: 1.4rem; }
+  .profile-head { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1.4rem; }
+  .profile-avatar-lg {
+    width: 72px; height: 72px; border-radius: 16px;
+    background: linear-gradient(135deg, #1A6B3C, #2FA05A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; position: relative;
+  }
+  .verified-lg {
+    position: absolute; bottom: -5px; right: -5px;
+    background: var(--gold); color: var(--black);
+    font-size: 0.7rem; font-weight: 700;
+    padding: 2px 6px; border-radius: 10px;
+    border: 2px solid #fff;
+  }
+  .profile-meta h2 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; }
+  .profile-meta p { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+  .profile-rating { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+  .profile-section { margin-bottom: 1.3rem; }
+  .profile-section h4 { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 0.6rem; }
+  .profile-section p { font-size: 0.875rem; line-height: 1.6; color: #444; }
+  .profile-actions { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+  .profile-actions .btn-call { flex: 1.5; }
+  .profile-actions .btn-msg { flex: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .msg-layout { grid-template-columns: 1fr; }
+    .trust-section { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .search-bar { flex-direction: column; border-radius: 12px; }
+    .search-bar select, .search-bar input { border-right: none; border-bottom: 1.5px solid var(--border); height: 44px; }
+    .search-btn { height: 44px; border-radius: 0 0 10px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">FIXIT<span>GH</span></span>
+  <ul class="nav-links">
+    <li><a href="#">Find a Technician</a></li>
+    <li><a href="#">How It Works</a></li>
+    <li><a href="#">Join as Technician</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline">Log In</button>
+    <button class="btn-gold">Sign Up</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🇬🇭 Trusted Technicians Across Ghana</div>
+  <h1>Fix it fast.<br/>Fix it <em>right.</em></h1>
+  <p>Find verified AC repairers, carpenters, plumbers, electricians and more in your area — call them directly or book a job in minutes.</p>
+
+  <div class="search-bar">
+    <select>
+      <option>All Services</option>
+      <option>AC Repair</option>
+      <option>Carpentry</option>
+      <option>Plumbing</option>
+      <option>Electrical</option>
+      <option>Painting</option>
+      <option>Tiling</option>
+      <option>Welding</option>
+    </select>
+    <input type="text" placeholder="Enter your area, e.g. East Legon, Kumasi..." />
+    <button class="search-btn">Search →</button>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">1,200+</span>
+      <span class="stat-label">Verified Technicians</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">18</span>
+      <span class="stat-label">Regions Covered</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4.8★</span>
+      <span class="stat-label">Average Rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-label">Browse by Service</div>
+  <div class="section-title">What do you need fixed?</div>
+  <div class="categories-grid">
+    <div class="cat-card"><div class="cat-icon">❄️</div><div class="cat-name">AC Repair</div><div class="cat-count">142 techs</div></div>
+    <div class="cat-card"><div class="cat-icon">🔨</div><div class="cat-name">Carpentry</div><div class="cat-count">98 techs</div></div>
+    <div class="cat-card"><div class="cat-icon">💧</div><div class="cat-name">Plumbing</div><div class="cat-count">115 techs</div></div>
+    <div class="cat-card"><div class="cat-icon">⚡</div><div class="cat-name">Electrical</div><div class="cat-count">203 techs</div></div>
+    <div class="cat-card"><div class="cat-icon">🎨</div><div class="cat-name">Painting</div><div class="cat-count">87 techs</div></div>
+    <div class="cat-card"><div class="cat-icon">🪟</div><div class="cat-name">Tiling</div><div class="cat-count">61 techs</div></div>
+    <div class="cat-card"><div class="cat-icon">🔧</div><div class="cat-name">General Repair</div><div class="cat-count">178 techs</div></div>
+    <div class="cat-card"><div class="cat-icon">⚙️</div><div class="cat-name">Welding</div><div class="cat-count">54 techs</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-label">The Process</div>
+  <div class="section-title">How FIXIT Ghana Works</div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">📍</div>
+      <div class="step-title">Find Near You</div>
+      <div class="step-desc">Enter your location or allow GPS access. We show you verified technicians in your area instantly.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">👤</div>
+      <div class="step-title">Check Their Profile</div>
+      <div class="step-desc">Read reviews, see completed jobs, and check their verified badge before you reach out.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">📞</div>
+      <div class="step-title">Call or Message</div>
+      <div class="step-desc">Call them directly from the platform or send a message to describe your problem and plan the job.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon">📅</div>
+      <div class="step-title">Book & Confirm</div>
+      <div class="step-desc">Pick a date and time that works. The technician confirms, and your job is locked in.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICIANS -->
+<section class="section">
+  <div class="section-label">Top Rated Near Accra</div>
+  <div class="section-title">Featured Technicians</div>
+  <div class="technicians-grid">
+
+    <div class="tech-card">
+      <div class="tech-card-top">
+        <div class="tech-avatar">🔧<div class="verified-badge">✓</div></div>
+        <div class="tech-info">
+          <div class="tech-name">Kwame Asante</div>
+          <div class="tech-role">AC Repair & HVAC</div>
+          <div class="tech-rating"><span class="stars">★★★★★</span><span>4.9</span><span class="rating-count">(84 reviews)</span></div>
+        </div>
+      </div>
+      <div class="tech-tags"><span class="tag">AC Install</span><span class="tag">AC Service</span><span class="tag">HVAC</span></div>
+      <div class="tech-meta">
+        <span>📍 East Legon, Accra</span>
+        <span>✅ 120 jobs done</span>
+      </div>
+      <div class="tech-actions">
+        <button class="btn-call" onclick="callTech('0244 123 456')">📞 Call</button>
+        <button class="btn-msg" onclick="openMsg('Kwame Asante')">💬 Message</button>
+        <button class="btn-view" onclick="openProfile()">→</button>
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-card-top">
+        <div class="tech-avatar alt1">🔨<div class="verified-badge">✓</div></div>
+        <div class="tech-info">
+          <div class="tech-name">Ama Boateng</div>
+          <div class="tech-role">Carpenter & Furniture</div>
+          <div class="tech-rating"><span class="stars">★★★★★</span><span>4.8</span><span class="rating-count">(57 reviews)</span></div>
+        </div>
+      </div>
+      <div class="tech-tags"><span class="tag">Furniture</span><span class="tag">Doors</span><span class="tag">Roofing</span></div>
+      <div class="tech-meta">
+        <span>📍 Tema, Greater Accra</span>
+        <span>✅ 88 jobs done</span>
+      </div>
+      <div class="tech-actions">
+        <button class="btn-call" onclick="callTech('0277 987 654')">📞 Call</button>
+        <button class="btn-msg" onclick="openMsg('Ama Boateng')">💬 Message</button>
+        <button class="btn-view" onclick="openProfile()">→</button>
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-card-top">
+        <div class="tech-avatar alt2">⚡<div class="verified-badge">✓</div></div>
+        <div class="tech-info">
+          <div class="tech-name">Kofi Mensah</div>
+          <div class="tech-role">Electrician</div>
+          <div class="tech-rating"><span class="stars">★★★★☆</span><span>4.7</span><span class="rating-count">(102 reviews)</span></div>
+        </div>
+      </div>
+      <div class="tech-tags"><span class="tag">Wiring</span><span class="tag">Inverters</span><span class="tag">Solar</span></div>
+      <div class="tech-meta">
+        <span>📍 Adenta, Accra</span>
+        <span>✅ 215 jobs done</span>
+      </div>
+      <div class="tech-actions">
+        <button class="btn-call" onclick="callTech('0200 555 321')">📞 Call</button>
+        <button class="btn-msg" onclick="openMsg('Kofi Mensah')">💬 Message</button>
+        <button class="btn-view" onclick="openProfile()">→</button>
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-card-top">
+        <div class="tech-avatar alt3">💧<div class="verified-badge">✓</div></div>
+        <div class="tech-info">
+          <div class="tech-name">Yaa Frimpong</div>
+          <div class="tech-role">Plumber</div>
+          <div class="tech-rating"><span class="stars">★★★★★</span><span>5.0</span><span class="rating-count">(39 reviews)</span></div>
+        </div>
+      </div>
+      <div class="tech-tags"><span class="tag">Pipes</span><span class="tag">Drainage</span><span class="tag">Boreholes</span></div>
+      <div class="tech-meta">
+        <span>📍 Achimota, Accra</span>
+        <span>✅ 74 jobs done</span>
+      </div>
+      <div class="tech-actions">
+        <button class="btn-call" onclick="callTech('0555 789 012')">📞 Call</button>
+        <button class="btn-msg" onclick="openMsg('Yaa Frimpong')">💬 Message</button>
+        <button class="btn-view" onclick="openProfile()">→</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MESSAGING PREVIEW -->
+<section class="messaging-section">
+  <div class="msg-layout">
+    <div class="msg-copy">
+      <div class="section-label">Built-In Messaging</div>
+      <div class="section-title" style="margin-bottom:1rem;">Talk to your technician before they arrive</div>
+      <p>No need to exchange numbers upfront. Use FIXIT Ghana's built-in chat to describe your problem, share photos, agree on pricing, and plan the job — all in one place.</p>
+      <ul class="feature-list">
+        <li>Describe the problem in detail</li>
+        <li>Agree on a date and time</li>
+        <li>Share photos of the issue</li>
+        <li>Get a quote before committing</li>
+        <li>All conversations saved for reference</li>
+      </ul>
+    </div>
+    <div>
+      <div class="chat-mock">
+        <div class="chat-header">
+          <div class="chat-avatar">🔧</div>
+          <div>
+            <div class="chat-name">Kwame Asante</div>
+            <div class="chat-status">Online now</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="msg incoming">
+            <div class="msg-bubble">Hello! I see you need AC repair. What's the issue with your unit?</div>
+            <div class="msg-time">10:24 AM</div>
+          </div>
+          <div class="msg outgoing">
+            <div class="msg-bubble">The AC is blowing warm air. It's a Panasonic 1.5HP split unit.</div>
+            <div class="msg-time">10:26 AM</div>
+          </div>
+          <div class="msg incoming">
+            <div class="msg-bubble">Okay, sounds like it could be low refrigerant. I can come check Saturday morning. Does 9am work?</div>
+            <div class="msg-time">10:28 AM</div>
+          </div>
+          <div class="msg outgoing">
+            <div class="msg-bubble">Yes, 9am Saturday works perfectly! 👍</div>
+            <div class="msg-time">10:29 AM</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" type="text" placeholder="Type a message..." />
+          <button class="chat-send">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULING -->
+<section class="schedule-section">
+  <div class="section-label">Easy Booking</div>
+  <div class="section-title" style="margin-bottom:1.5rem;">Pick a time, lock it in</div>
+  <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start;">
+    <div>
+      <p style="max-width:420px;color:#555;font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem;">Once you've chatted with a technician, use the built-in scheduler to propose a date and time. The technician confirms, and both of you get a reminder.</p>
+      <ul class="feature-list" style="margin-bottom:0;">
+        <li>Technician confirms or suggests new time</li>
+        <li>Reminders sent before the job</li>
+        <li>Reschedule with one tap</li>
+      </ul>
+    </div>
+    <div class="schedule-card">
+      <div class="schedule-title">📅 Book a Job — Kwame Asante</div>
+      <div class="cal-grid">
+        <div class="cal-day-label">Su</div><div class="cal-day-label">Mo</div><div class="cal-day-label">Tu</div>
+        <div class="cal-day-label">We</div><div class="cal-day-label">Th</div><div class="cal-day-label">Fr</div><div class="cal-day-label">Sa</div>
+        <div class="cal-day muted">29</div><div class="cal-day muted">30</div><div class="cal-day">1</div>
+        <div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div>
+        <div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day">8</div>
+        <div class="cal-day">9</div><div class="cal-day today">10</div><div class="cal-day">11</div><div class="cal-day">12</div>
+        <div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day selected">15</div>
+        <div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div>
+        <div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div>
+        <div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div>
+      </div>
+      <div style="font-size:0.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:0.6rem;">Available Times — Sat 15</div>
+      <div class="time-slots">
+        <div class="time-slot">8:00 AM</div>
+        <div class="time-slot active">9:00 AM</div>
+        <div class="time-slot">11:00 AM</div>
+        <div class="time-slot">2:00 PM</div>
+        <div class="time-slot">4:00 PM</div>
+      </div>
+      <button class="btn-book">Confirm Booking →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="trust-section">
+  <div class="trust-text">
+    <h2>Are you a skilled technician?</h2>
+    <p>Join 1,200+ verified professionals already getting jobs through FIXIT Ghana.</p>
+  </div>
+  <div class="trust-actions">
+    <button class="btn-white">Register as a Technician</button>
+    <button class="btn-transparent">Learn More</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">FIXIT<span>GH</span></span>
+      <p>Ghana's trusted platform for connecting households and businesses with verified local technicians.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">AC Repair</a></li>
+        <li><a href="#">Carpentry</a></li>
+        <li><a href="#">Plumbing</a></li>
+        <li><a href="#">Electrical</a></li>
+        <li><a href="#">All Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Join as Technician</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FIXIT Ghana. All rights reserved.</span>
+    <span>Made in 🇬🇭 Ghana</span>
+  </div>
+</footer>
+
+<!-- TECHNICIAN PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfile()">
+  <div class="modal">
+    <div class="modal-header">
+      <span style="font-family:'Syne',sans-serif;font-weight:700;">Technician Profile</span>
+      <button class="modal-close" onclick="closeProfile()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="profile-head">
+        <div class="profile-avatar-lg">🔧<span class="verified-lg">✓ Verified</span></div>
+        <div class="profile-meta">
+          <h2>Kwame Asante</h2>
+          <p>AC Repair & HVAC Specialist</p>
+          <div class="profile-rating"><span class="stars" style="color:var(--gold);">★★★★★</span><span style="font-weight:600;font-size:0.85rem;">4.9</span><span style="color:var(--muted);font-size:0.82rem;">(84 reviews)</span></div>
+        </div>
+      </div>
+      <div class="profile-section">
+        <h4>About</h4>
+        <p>Over 8 years of experience servicing and installing AC units across Accra. Specialises in Panasonic, LG, and Samsung split systems. Available 7 days a week.</p>
+      </div>
+      <div class="profile-section">
+        <h4>Location</h4>
+        <p>📍 East Legon, Accra — serves up to 15km radius</p>
+      </div>
+      <div class="profile-section">
+        <h4>Services</h4>
+        <div class="tech-tags" style="padding:0;margin-bottom:0.3rem;">
+          <span class="tag">AC Installation</span><span class="tag">AC Service</span>
+          <span class="tag">Refrigerant Refill</span><span class="tag">HVAC</span><span class="tag">Duct Cleaning</span>
+        </div>
+      </div>
+      <div class="profile-section">
+        <h4>Stats</h4>
+        <div style="display:flex;gap:1.5rem;">
+          <div><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;">120</div><div style="font-size:0.75rem;color:var(--muted);">Jobs Done</div></div>
+          <div><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;">8 yrs</div><div style="font-size:0.75rem;color:var(--muted);">Experience</div></div>
+          <div><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;">98%</div><div style="font-size:0.75rem;color:var(--muted);">Response Rate</div></div>
+        </div>
+      </div>
+      <div class="profile-actions">
+        <button class="btn-call" onclick="callTech('0244 123 456')">📞 Call Now</button>
+        <button class="btn-msg" onclick="openMsg('Kwame Asante'); closeProfile();">💬 Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALL TOAST -->
+<div id="callToast" style="display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:0.8rem 1.5rem;border-radius:12px;font-weight:600;font-size:0.9rem;z-index:300;box-shadow:0 6px 24px rgba(0,0,0,0.2);"></div>
+
+<script>
+function callTech(number) {
+  const toast = document.getElementById('callToast');
+  toast.textContent = `📞 Calling ${number}...`;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 3000);
+  // In real app: window.location.href = `tel:${number.replace(/\s/g,'')}`;
+}
+
+function openMsg(name) {
+  const toast = document.getElementById('callToast');
+  toast.textContent = `💬 Opening chat with ${name}...`;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 2500);
+}
+
+function openProfile() {
+  document.getElementById('profileModal').classList.add('open');
+}
+
+function closeProfile() {
+  document.getElementById('profileModal').classList.remove('open');
+}
+
+// Calendar day click
+document.querySelectorAll('.cal-day:not(.muted)').forEach(day => {
+  day.addEventListener('click', function() {
+    document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected','today'));
+    this.classList.add('selected');
+  });
+});
+
+// Time slot click
+document.querySelectorAll('.time-slot').forEach(slot => {
+  slot.addEventListener('click', function() {
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
